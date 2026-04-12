@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRI RENUGAMBAL SWEETS AND BAKERY</title>
+  <style>
+    :root {
+      --cream: #fff4e6;
+      --vanilla: #ffe8c9;
+      --caramel: #d99152;
+      --terracotta: #b85c38;
+      --cocoa: #5c3b2e;
+      --text: #3d2a20;
+      --card: #fffaf2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, #ffd7a7 0, transparent 35%),
+        radial-gradient(circle at bottom left, #ffc68a 0, transparent 30%),
+        linear-gradient(160deg, var(--cream), var(--vanilla));
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 244, 230, 0.9);
+      backdrop-filter: blur(4px);
+    }
+
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--terracotta);
+      font-size: 1rem;
+    }
+
+    nav a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: var(--cocoa);
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--terracotta);
+    }
+
+
+    .hero {
+      min-height: 72vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 64px 8%;
+      animation: rise 0.9s ease-out;
+    }
+
+    .hero .brand-name {
+      color: var(--terracotta);
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: var(--terracotta);
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .hero .cta {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s transform, 0.2s background;
+    }
+
+    .hero .cta:hover {
+      background: var(--cocoa);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 56px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--terracotta);
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+
+    .menu-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .menu-search {
+      width: min(520px, 100%);
+      margin: 0 auto 14px;
+    }
+
+    .menu-search input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #deb98f;
+      border-radius: 999px;
+      background: #fff8ee;
+      font: inherit;
+    }
+
+    .tab-btn {
+      border: 1px solid #e0b482;
+      background: #fff8ed;
+      color: var(--cocoa);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #ffe7c9;
+    }
+
+    .tab-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 1px solid #f5d7b0;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(107, 67, 43, 0.08);
+      animation: fadeIn 0.8s ease both;
+      min-width: 0;
+    }
+
+    .menu-image {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #f2d2ab;
+      margin-bottom: 10px;
+      background: #fff2df;
+    }
+
+    .menu-card h3 {
+      color: var(--cocoa);
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .menu-card p {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+
+    .price {
+      color: var(--terracotta);
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ffe4c1;
+      color: var(--cocoa);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .add-cart-btn {
+      margin-top: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .add-cart-btn:hover {
+      background: var(--cocoa);
+    }
+
+    .menu-qty-controls {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffe5c4;
+      border: 1px solid #e2b078;
+      border-radius: 999px;
+      padding: 6px 14px;
+      min-width: 170px;
+      min-height: 44px;
+      justify-content: space-between;
+    }
+
+    .menu-qty-btn {
+      border: none;
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: #b85c38;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .menu-qty-btn:hover {
+      background: #5c3b2e;
+    }
+
+    .menu-qty {
+      min-width: 30px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--cocoa);
+    }
+
+    .menu-unit-select {
+      margin-top: 8px;
+      border: 1px solid #d3ab7d;
+      border-radius: 8px;
+      padding: 5px 8px;
+      background: #fff7ed;
+      color: var(--cocoa);
+      font: inherit;
+      font-size: 0.85rem;
+      width: 100%;
+      max-width: 170px;
+    }
+
+    footer {
+      margin-top: 28px;
+      background: var(--cocoa);
+      color: #fff9ef;
+      padding: 40px 8%;
+    }
+
+    .contact-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-wrap h2 {
+      margin-bottom: 8px;
+      font-size: 1.7rem;
+    }
+
+    .contact-wrap p {
+      margin-bottom: 8px;
+    }
+
+    .order-form {
+      margin-top: 22px;
+      text-align: left;
+      background: #fff5e8;
+      border: 1px solid #eac49a;
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--text);
+    }
+
+    .order-form h3 {
+      margin-bottom: 12px;
+      color: var(--cocoa);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .order-builder {
+      margin-top: 12px;
+      background: #fff0dc;
+      border: 1px solid #e2b37f;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .selected-items {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .item-chip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      background: #fff7eb;
+      border: 1px solid #e4b37c;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--cocoa);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .remove-chip {
+      border: 1px solid #c87949;
+      background: #fff0e0;
+      color: #8a4124;
+      min-width: 84px;
+      height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 0;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffe6c8;
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid #dcae79;
+      box-shadow: none;
+    }
+
+    .qty-btn {
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #b85c38;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .qty-controls span {
+      min-width: 16px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #593425;
+    }
+
+    .qty-btn:hover {
+      background: #5c3b2e;
+    }
+
+    .unit-select {
+      border: 1px solid #d3ab7d;
+      border-radius: 8px;
+      padding: 3px 6px;
+      background: #fff7ed;
+      color: var(--cocoa);
+      font: inherit;
+      font-size: 0.82rem;
+      width: 86px;
+    }
+
+    .summary-box {
+      margin-top: 10px;
+      border: 1px solid #e0b17e;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff7eb;
+    }
+
+    .cart-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-name {
+      font-weight: 700;
+      color: var(--cocoa);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .chip-actions {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+
+    .chip-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      color: var(--cocoa);
+    }
+
+    .summary-row.total {
+      border-top: 1px dashed #dbaf84;
+      padding-top: 6px;
+      margin-top: 6px;
+      font-weight: 800;
+    }
+
+    .success-modal {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 190, 120, 0.26), transparent 42%),
+        radial-gradient(circle at 78% 22%, rgba(255, 126, 126, 0.22), transparent 46%),
+        linear-gradient(165deg, rgba(51, 27, 17, 0.88), rgba(30, 16, 11, 0.92));
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 0;
+      animation: modalFade 0.25s ease;
+    }
+
+    .success-modal.open {
+      display: flex;
+    }
+
+    .success-box {
+      width: min(100vw, 1180px);
+      height: min(100vh, 760px);
+      background:
+        radial-gradient(circle at 30% 15%, rgba(255, 220, 164, 0.23), transparent 42%),
+        radial-gradient(circle at 70% 18%, rgba(255, 144, 144, 0.2), transparent 46%),
+        linear-gradient(180deg, rgba(255, 252, 246, 0.95), rgba(255, 240, 217, 0.92));
+      border: 1px solid rgba(255, 223, 184, 0.56);
+      border-radius: 0;
+      padding: 30px 20px 34px;
+      text-align: center;
+      box-shadow: 0 26px 70px rgba(19, 10, 7, 0.52);
+      animation: floatIn3D 0.8s cubic-bezier(0.18, 0.85, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .gift-scene {
+      position: relative;
+      width: clamp(280px, 64vw, 720px);
+      height: clamp(230px, 58vh, 520px);
+      margin: 0 auto 0;
+      perspective: 1100px;
+    }
+
+    .gift-box {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(24px, 8%, 54px);
+      transform: translateX(-50%);
+      width: clamp(148px, 38%, 320px);
+      height: clamp(118px, 34%, 245px);
+      background: linear-gradient(180deg, #f7f9ff 0%, #d7dff0 100%);
+      border: 3px solid #8797b1;
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 14px 22px rgba(57, 72, 99, 0.22);
+    }
+
+    .gift-lid {
+      position: absolute;
+      left: 50%;
+      top: clamp(84px, 28%, 158px);
+      transform: translateX(-50%) rotateX(0deg);
+      transform-origin: center bottom;
+      width: clamp(164px, 43%, 352px);
+      height: clamp(18px, 8%, 34px);
+      background: linear-gradient(180deg, #ffffff 0%, #e4ebf8 100%);
+      border: 3px solid #8797b1;
+      border-radius: 10px;
+      z-index: 4;
+      animation: lidOpen 0.85s ease-out 0.1s forwards;
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(24px, 8%, 54px);
+      transform: translateX(-50%);
+      width: clamp(24px, 7.4%, 50px);
+      height: clamp(118px, 34%, 245px);
+      background: linear-gradient(180deg, #ff6e6e 0%, #e74848 100%);
+      z-index: 2;
+    }
+
+    .gift-ribbon-h {
+      position: absolute;
+      left: 50%;
+      top: clamp(94px, 30.5%, 175px);
+      transform: translateX(-50%);
+      width: clamp(170px, 44%, 360px);
+      height: clamp(14px, 6.6%, 30px);
+      background: linear-gradient(180deg, #ff6e6e 0%, #e74848 100%);
+      border-radius: 8px;
+      z-index: 5;
+      animation: lidOpenRibbon 0.85s ease-out 0.1s forwards;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: clamp(60px, 18%, 140px);
+      left: 50%;
+      width: clamp(28px, 4.4vw, 62px);
+      height: clamp(38px, 6vw, 82px);
+      border-radius: 50% 50% 45% 45%;
+      opacity: 0;
+      z-index: 7;
+      animation: balloonRise 1.55s ease-out forwards;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 1px;
+      height: clamp(22px, 4.2vw, 46px);
+      background: rgba(86, 55, 40, 0.4);
+    }
+
+    .balloon.b1 {
+      margin-left: -170px;
+      background: linear-gradient(180deg, #ff8f8f 0%, #e05a5a 100%);
+      animation-delay: 0.22s;
+    }
+
+    .balloon.b2 {
+      margin-left: -70px;
+      background: linear-gradient(180deg, #ffd67a 0%, #e3ae34 100%);
+      animation-delay: 0.33s;
+    }
+
+    .balloon.b3 {
+      margin-left: 34px;
+      background: linear-gradient(180deg, #92c2ff 0%, #5f8fd8 100%);
+      animation-delay: 0.44s;
+    }
+
+    .balloon.b4 {
+      margin-left: 122px;
+      background: linear-gradient(180deg, #cda2ff 0%, #8c66d7 100%);
+      animation-delay: 0.52s;
+    }
+
+    .balloon.b5 {
+      margin-left: 206px;
+      background: linear-gradient(180deg, #8ff0c4 0%, #3fa377 100%);
+      animation-delay: 0.62s;
+    }
+
+    .success-box h3 {
+      color: #8f4030;
+      margin-bottom: 4px;
+      font-size: clamp(1.45rem, 3.6vw, 2.7rem);
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      text-shadow: 0 6px 20px rgba(122, 59, 36, 0.2);
+    }
+
+    .success-box p {
+      margin: 0;
+      color: #5d3524;
+      font-weight: 700;
+      font-size: clamp(0.96rem, 2.2vw, 1.25rem);
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(20px) rotateX(8deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotateX(0);
+      }
+    }
+
+    @keyframes floatIn3D {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) rotateX(38deg) rotateY(-14deg) translateY(28px) scale(0.8);
+      }
+      55% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(-9deg) rotateY(6deg) translateY(-4px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1);
+      }
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes lidOpen {
+      0% { transform: translateX(-50%) rotateX(0deg); }
+      100% { transform: translateX(-50%) rotateX(-68deg) translateY(-8px); }
+    }
+
+    @keyframes lidOpenRibbon {
+      0% { transform: translateX(-50%) rotateX(0deg); }
+      100% { transform: translateX(-50%) rotateX(-68deg) translateY(-8px); }
+    }
+
+    @keyframes balloonRise {
+      0% { opacity: 0; transform: translateY(0) scale(0.65); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-270px) scale(1); }
+    }
+
+    .success-box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #b85c38, #e0a166);
+      transform-origin: left;
+      animation: progressClose 2.5s linear forwards;
+    }
+
+    @keyframes progressClose {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Modern Celebration Popup (v2) */
+    .success-modal {
+      background: linear-gradient(145deg, rgba(225, 224, 255, 0.78), rgba(210, 238, 255, 0.8));
+      backdrop-filter: blur(6px);
+      padding: 16px;
+    }
+
+    .success-box {
+      width: min(440px, 94vw);
+      height: auto;
+      min-height: 430px;
+      border-radius: 24px;
+      border: 1px solid rgba(183, 172, 255, 0.45);
+      background: linear-gradient(180deg, #ffffff 0%, #f7f2ff 45%, #eef7ff 100%);
+      box-shadow: 0 18px 48px rgba(95, 80, 190, 0.24);
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: none;
+      transform: scale(0.92);
+      opacity: 0;
+    }
+
+    .success-modal.open .success-box.play {
+      animation: popupCardIn 0.45s cubic-bezier(0.16, 0.92, 0.27, 1) forwards;
+    }
+
+    .gift-scene {
+      width: 240px;
+      height: 190px;
+      margin-bottom: 2px;
+      perspective: 900px;
+    }
+
+    .gift-box {
+      width: 124px;
+      height: 98px;
+      bottom: 18px;
+      border-radius: 0 0 12px 12px;
+      border: 2px solid #8093b7;
+      box-shadow: 0 10px 18px rgba(68, 84, 130, 0.24);
+      animation: giftBounce 0.38s ease-out 0.05s forwards, giftShake 0.34s ease-in-out 0.45s;
+    }
+
+    .gift-lid {
+      width: 136px;
+      top: 56px;
+      border: 2px solid #8093b7;
+      animation: none;
+    }
+
+    .gift-ribbon-h {
+      width: 138px;
+      top: 63px;
+      height: 14px;
+      animation: none;
+    }
+
+    .gift-ribbon-v {
+      width: 20px;
+      height: 98px;
+      bottom: 18px;
+    }
+
+    .success-modal.open .success-box.play .gift-lid {
+      animation: lidOpenV2 0.46s ease-out 0.82s forwards;
+    }
+
+    .success-modal.open .success-box.play .gift-ribbon-h {
+      animation: lidOpenV2 0.46s ease-out 0.82s forwards;
+    }
+
+    .balloon {
+      width: 24px;
+      height: 30px;
+      bottom: 58px;
+      animation: balloonRiseV2 1.15s ease-out forwards;
+      opacity: 0;
+    }
+
+    .balloon.b1 { margin-left: -72px; animation-delay: 1s; }
+    .balloon.b2 { margin-left: -25px; animation-delay: 1.08s; }
+    .balloon.b3 { margin-left: 20px; animation-delay: 1.16s; }
+    .balloon.b4 { margin-left: 62px; animation-delay: 1.24s; }
+    .balloon.b5 { margin-left: 102px; animation-delay: 1.32s; }
+
+    .success-box h3 {
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+      color: #5a47be;
+      margin-top: 2px;
+      text-transform: none;
+      text-shadow: none;
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+
+    .success-box p {
+      color: #4c4a6d;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .success-modal.open .success-box.play h3 {
+      animation: textIn 0.45s ease-out 1.22s forwards;
+    }
+
+    .success-modal.open .success-box.play p {
+      animation: textIn 0.45s ease-out 1.36s forwards;
+    }
+
+    .popup-close {
+      margin-top: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(180deg, #7f67ea, #5f46cb);
+      box-shadow: 0 6px 18px rgba(95, 70, 203, 0.35);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .success-modal.open .success-box.play .popup-close {
+      animation: textIn 0.38s ease-out 1.42s forwards;
+    }
+
+    .popup-close:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(95, 70, 203, 0.4);
+    }
+
+    .confetti-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 12px;
+      border-radius: 3px;
+      opacity: 0;
+      animation: confettiFly 0.95s ease-out forwards;
+      animation-delay: 0.9s;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes popupCardIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(14px); }
+      70% { opacity: 1; transform: scale(1.02) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes giftBounce {
+      0% { transform: translateX(-50%) translateY(10px) scale(0.9); }
+      70% { transform: translateX(-50%) translateY(-3px) scale(1.03); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    @keyframes giftShake {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(-51%) rotate(-2deg); }
+      50% { transform: translateX(-49%) rotate(2deg); }
+      75% { transform: translateX(-51%) rotate(-1deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    @keyframes lidOpenV2 {
+      from { transform: translateX(-50%) rotateX(0deg); }
+      to { transform: translateX(-50%) rotateX(-86deg) translateY(-12px); }
+    }
+
+    @keyframes balloonRiseV2 {
+      0% { opacity: 0; transform: translateY(0) scale(0.7); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-136px) scale(1); }
+    }
+
+    @keyframes textIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes confettiFly {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform:
+          translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+          rotate(var(--rot))
+          scale(1);
+      }
+    }
+
+    /* Hyper Realistic Gift Popup (User Preferred) */
+    .success-modal {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: none;
+      padding: 16px;
+    }
+
+    .success-box {
+      background: linear-gradient(165deg, #ffffff 0%, #f5f8ff 55%, #f9f1ff 100%);
+      padding: 32px 26px 24px;
+      border-radius: 24px;
+      width: min(420px, 94vw);
+      min-height: 0;
+      text-align: center;
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.68);
+      transform: scale(0.6);
+      animation: zoomIn 0.6s cubic-bezier(.17, .67, .3, 1.33) forwards;
+      perspective: 1200px;
+      display: block;
+      height: auto;
+      border: 1px solid rgba(180, 193, 226, 0.45);
+    }
+
+    @keyframes zoomIn {
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .success-box .gift {
+      position: relative;
+      width: 164px;
+      height: 150px;
+      margin: auto;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+
+    .success-box .gift * {
+      backface-visibility: hidden;
+      filter: none;
+    }
+
+    .success-box .box {
+      position: absolute;
+      bottom: 0;
+      width: 164px;
+      height: 104px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #f7b1be 0%, #ea5e78 58%, #cc2f4f 100%);
+      box-shadow:
+        inset 0 6px 12px rgba(255, 255, 255, 0.26),
+        inset 0 -12px 20px rgba(126, 24, 48, 0.28),
+        0 18px 30px rgba(0, 0, 0, 0.28);
+      border: 2px solid #b92a47;
+      transform: rotateX(8deg);
+      overflow: hidden;
+      animation: giftIdle 0.55s ease-out 0.18s forwards, giftShake3D 0.34s ease-in-out 0.64s;
+    }
+
+    .success-box .box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 45%);
+      pointer-events: none;
+    }
+
+    .success-box .box::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 16px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(155, 95, 8, 0.24));
+      pointer-events: none;
+    }
+
+    .success-box .glow {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      width: 60px;
+      height: 40px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 255, 200, 0.8), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .success-box .ribbon {
+      position: absolute;
+      width: 100%;
+      height: 14px;
+      background: linear-gradient(180deg, #ffd879 0%, #f4b63a 100%);
+      top: 45px;
+      border-radius: 4px;
+      box-shadow: inset 0 2px 4px rgba(255, 233, 173, 0.52);
+    }
+
+    .success-box .ribbon::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 100%;
+      left: 74px;
+      background: linear-gradient(180deg, #ffd879 0%, #f4b63a 100%);
+      box-shadow: inset 0 2px 4px rgba(255, 233, 173, 0.52);
+    }
+
+    .success-box .lid {
+      position: absolute;
+      width: 164px;
+      height: 36px;
+      top: 10px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #f8bcc8 0%, #ed6d86 55%, #cd3455 100%);
+      transform-origin: bottom;
+      box-shadow: 0 7px 14px rgba(0, 0, 0, 0.28);
+      border: 2px solid #b92a47;
+      transform: rotateX(0deg);
+    }
+
+    .success-box .gift.open .lid {
+      animation: lidOpen 0.9s cubic-bezier(.25, 1.5, .5, 1) forwards;
+    }
+
+    @keyframes lidOpen {
+      0% { transform: rotateX(0deg); }
+      60% { transform: rotateX(-140deg) translateY(-2px); }
+      100% { transform: rotateX(-120deg) translateY(-1px); }
+    }
+
+    @keyframes giftIdle {
+      0% { transform: rotateX(8deg) translateY(8px) scale(0.95); }
+      100% { transform: rotateX(8deg) translateY(0) scale(1); }
+    }
+
+    @keyframes giftShake3D {
+      0% { transform: rotateX(8deg); }
+      25% { transform: rotateX(8deg) rotateZ(-2deg) translateX(-2px); }
+      50% { transform: rotateX(8deg) rotateZ(2deg) translateX(2px); }
+      75% { transform: rotateX(8deg) rotateZ(-1deg) translateX(-1px); }
+      100% { transform: rotateX(8deg) rotateZ(0deg) translateX(0); }
+    }
+
+    .success-box .bow {
+      position: absolute;
+      top: -14px;
+      left: 48px;
+      width: 66px;
+      height: 34px;
+    }
+
+    .success-box .bow::before,
+    .success-box .bow::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 32px;
+      border: 5px solid #f0b22f;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 227, 160, 0.28), rgba(248, 193, 64, 0.12));
+    }
+
+    .success-box .bow::before { left: 0; transform: rotate(-25deg); }
+    .success-box .bow::after { right: 0; transform: rotate(25deg); }
+
+    .success-box .title {
+      font-size: 20px;
+      margin-top: 20px;
+      opacity: 0;
+    }
+
+    .success-box .subtitle {
+      font-size: 14px;
+      color: #555;
+      opacity: 0;
+    }
+
+    .success-box .show {
+      animation: fade 1s forwards;
+    }
+
+    @keyframes fade {
+      to { opacity: 1; }
+    }
+
+    .success-box .btn {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #ffd814;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .success-box .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .success-box .particle {
+      position: absolute;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .delivery-choice {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .delivery-card {
+      border: 2px solid #e1b98f;
+      background: #fff8ee;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--cocoa);
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .delivery-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .delivery-card.active {
+      background: #b85c38;
+      border-color: #b85c38;
+      color: #fff;
+    }
+
+    .stock-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #8f4030;
+    }
+
+    .order-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .order-form input,
+    .order-form textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #d1a879;
+      border-radius: 8px;
+      font: inherit;
+      background: #fffdf9;
+    }
+
+    .order-form textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .order-form button {
+      margin-top: 12px;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-form button:hover {
+      background: var(--cocoa);
+    }
+
+    .step-title {
+      margin-top: 10px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+      color: var(--cocoa);
+    }
+
+    .payment-box {
+      margin-top: 12px;
+      background: #fff0dc;
+      border: 1px solid #e2b37f;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .payment-choice {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .pay-card {
+      border: 2px solid #e1b98f;
+      background: #fff8ee;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--cocoa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .pay-card:hover {
+      border-color: #c9804f;
+      transform: translateY(-1px);
+    }
+
+    .pay-card.active {
+      background: #b85c38;
+      border-color: #b85c38;
+      color: #fff;
+    }
+
+    .pay-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .upi-box {
+      margin-top: 12px;
+      text-align: center;
+      background: #fff8ee;
+      border: 1px dashed #d8a26d;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .upi-box img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #efcfa9;
+      background: #fff;
+    }
+
+    .confirm-box {
+      margin-top: 14px;
+      background: #fff0e2;
+      border: 1px solid #e2b183;
+      border-radius: 10px;
+      padding: 12px;
+      display: none;
+    }
+
+    .confirm-box pre {
+      white-space: pre-wrap;
+      font: inherit;
+      font-size: 0.92rem;
+      margin: 0 0 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      background: #e9c8a3;
+      color: var(--cocoa);
+    }
+
+    .btn-small {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      border-radius: 999px;
+    }
+
+    .btn-secondary {
+      background: #f0dcc4;
+      color: #5c3b2e;
+      border: 1px solid #d9b48a;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-weight: 700;
+      color: #1f6f3e;
+      min-height: 24px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      .item-chip {
+        grid-template-columns: 1fr;
+      }
+
+      .chip-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SRI RENUGAMBAL SWEETS AND BAKERY</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="brand-name">SRI RENUGAMBAL SWEETS AND BAKERY</div>
+        <h1 id="hero-title">Freshly Baked Goodness & Traditional Indian Sweets</h1>
+        <p id="hero-subtitle">
+          Welcome to SRI RENUGAMBAL SWEETS AND BAKERY, where every treat is made
+          with care, quality ingredients, and a warm homemade touch.
+        </p>
+        <a class="cta" href="#menu" id="cta-view-menu">View Menu</a>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2 class="section-title" id="menu-title">Menu</h2>
+      <div class="menu-search">
+        <input id="menu-search-input" type="text" placeholder="Search menu item..." />
+      </div>
+      <div class="menu-controls" id="menu-controls">
+        <button class="tab-btn active" data-category="All" type="button" id="tab-all">All</button>
+        <button class="tab-btn" data-category="Snacks" type="button" id="tab-snacks">Snacks</button>
+        <button class="tab-btn" data-category="Bakery" type="button" id="tab-bakery">Cakes</button>
+        <button class="tab-btn" data-category="Sweets" type="button" id="tab-sweets">Sweets</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <div class="contact-wrap">
+      <h2 id="contact-title">Contact Us</h2>
+      <p><strong>SRI RENUGAMBAL SWEETS AND BAKERY</strong></p>
+      <p>12 Market Road, Salem, Tamil Nadu</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Email: srirenugambalsweets@example.com</p>
+      <p class="small-note" id="open-daily-note">Open Daily: 7:00 AM - 10:00 PM</p>
+
+      <form class="order-form" id="order-form">
+        <h3 id="details-title">Name Details</h3>
+        <div id="delivery-step">
+          <div class="form-grid">
+            <div>
+              <label for="customer-name" id="label-full-name">Full Name</label>
+              <input id="customer-name" type="text" placeholder="Enter your full name" required />
+            </div>
+            <div>
+              <label for="mobile" id="label-mobile">Mobile Number</label>
+              <input id="mobile" type="tel" placeholder="Enter your phone number" required />
+            </div>
+            <div>
+              <label for="email" id="label-email">Email</label>
+              <input id="email" type="email" placeholder="Enter your email" />
+            </div>
+            <div>
+              <label for="order-total" id="label-order-amount">Order Amount (INR)</label>
+              <input id="order-total" type="number" min="0" placeholder="Auto calculated" readonly required />
+            </div>
+          </div>
+          <div class="order-builder">
+            <label><strong id="selected-items-title">Selected Items (from Menu + button)</strong></label>
+            <div id="selected-items" class="selected-items"></div>
+            <div class="summary-box">
+              <div class="summary-row"><span id="items-total-label">Items Total</span><span id="subtotal-value">Rs. 0</span></div>
+              <div class="summary-row total"><span id="total-label">Total</span><span id="total-value">Rs. 0</span></div>
+              <div class="cart-actions">
+                <button type="button" class="btn-light btn-small" id="clear-cart-btn">Clear Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="order-builder">
+            <label><strong id="need-delivery-label">Need Delivery?</strong></label>
+            <div class="delivery-choice">
+              <label class="delivery-card active">
+                <input type="radio" name="delivery-mode" value="YES" checked />
+                <span id="delivery-option-yes">Delivery</span>
+              </label>
+              <label class="delivery-card">
+                <input type="radio" name="delivery-mode" value="NO" />
+                <span id="delivery-option-no">Self Pickup</span>
+              </label>
+            </div>
+          </div>
+          <div style="margin-top: 12px;" id="address-wrap">
+            <label for="address" id="delivery-address-label">Delivery Address</label>
+            <textarea id="address" placeholder="House no, street, area, city, pincode" required></textarea>
+          </div>
+          <button type="button" id="continue-payment">Next: Payment</button>
+        </div>
+
+        <div class="payment-box hidden" id="payment-step">
+          <div class="step-title" id="payment-step-title">Choose Payment Option</div>
+          <div class="payment-choice">
+            <label class="pay-card">
+              <input type="radio" name="payment-method" value="UPI" />
+              <span id="pay-option-upi">UPI Method</span>
+            </label>
+            <label class="pay-card active">
+              <input type="radio" name="payment-method" value="COD" checked />
+              <span id="pay-option-cod">Cash on Delivery</span>
+            </label>
+          </div>
+          <div class="upi-box" id="upi-box">
+            <p><strong id="scan-upi-label">Scan QR to Pay via UPI</strong></p>
+            <img id="upi-qr" alt="UPI QR Code" src="upi-qr.jpeg" />
+            <div class="btn-row" style="justify-content: center; margin-top: 8px;">
+              <button type="button" id="pay-upi-btn">Pay via UPI App</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-light" id="back-details">Back</button>
+            <button type="submit" id="confirm-order-btn">Confirm Order</button>
+          </div>
+        </div>
+
+        <div class="confirm-box" id="confirm-box">
+          <pre id="confirm-summary"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="print-bill-btn">Print Bill</button>
+          </div>
+        </div>
+        <div class="status-msg" id="order-status"></div>
+      </form>
+    </div>
+  </footer>
+
+  <div id="success-modal" class="success-modal">
+    <div class="success-box">
+      <div class="gift" id="gift">
+        <div class="lid"></div>
+        <div class="box"></div>
+        <div class="ribbon"></div>
+        <div class="bow"></div>
+        <div class="glow" id="glow"></div>
+      </div>
+      <div class="title" id="title">🎉 Thanks for your order!</div>
+      <div class="subtitle" id="subtitle">Have a nice day 😊</div>
+      <button type="button" class="btn" id="popup-close-btn">Continue</button>
+    </div>
+  </div>
+  <audio id="openSound" preload="auto" src="https://assets.mixkit.co/sfx/preview/mixkit-opening-a-box-1994.mp3"></audio>
+  <audio id="magicSound" preload="auto" src="https://assets.mixkit.co/sfx/preview/mixkit-magic-sweep-game-trophy-257.mp3"></audio>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const STORAGE_KEY = "bakery_menu_items_v1";
+    const ORDER_STORAGE_KEY = "bakery_orders_v1";
+    const MENU_VERSION_KEY = "bakery_menu_version_v1";
+    const SUPABASE_CONFIG = window.__SUPABASE_CONFIG__ || {};
+    const defaultMenuItems = [
+      { name: "Milk Mysore Pak", price: "Rs. 320 / kg", category: "Sweets", image: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Milk_Mysore_Pak.JPG" },
+      { name: "Jangiri", price: "Rs. 280 / kg", category: "Sweets", image: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Jalebi_%286005013287%29.jpg" },
+      { name: "Laddu", price: "Rs. 260 / kg", category: "Sweets", image: "https://loremflickr.com/640/420/laddu,sweet?lock=102" },
+      { name: "Badusha", price: "Rs. 300 / kg", category: "Sweets", image: "https://loremflickr.com/640/420/indian,dessert?lock=103" },
+      { name: "Kaju Katli", price: "Rs. 900 / kg", category: "Sweets", image: "https://loremflickr.com/640/420/cashew,sweet?lock=104" },
+      { name: "Rasgulla", price: "Rs. 260 / kg", category: "Sweets", image: "https://loremflickr.com/640/420/rasgulla,sweet?lock=105" },
+      { name: "Gulab Jamun", price: "Rs. 240 / kg", category: "Sweets", image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Gulab_Jamun.jpg" },
+      { name: "Badam Halwa", price: "Rs. 360 / kg", category: "Sweets", image: "https://loremflickr.com/640/420/halwa,sweet?lock=106" },
+      { name: "Carrot Halwa", price: "Rs. 300 / kg", category: "Sweets", image: "https://loremflickr.com/640/420/carrot,halwa?lock=107" },
+      { name: "Butter Cookies", price: "Rs. 160 / box", category: "Bakery", image: "https://loremflickr.com/640/420/cookies,bakery?lock=201" },
+      { name: "Nankhatai", price: "Rs. 180 / box", category: "Bakery", image: "https://loremflickr.com/640/420/biscuit,bakery?lock=202" },
+      { name: "Fresh Cream Cake", price: "From Rs. 550", category: "Bakery", image: "https://loremflickr.com/640/420/cream,cake?lock=203" },
+      { name: "Black Forest Cake", price: "From Rs. 650", category: "Bakery", image: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Black_Forest_cake_%287357219196%29.jpg" },
+      { name: "White Bread", price: "Rs. 45 / loaf", category: "Bakery", image: "https://upload.wikimedia.org/wikipedia/commons/1/1f/White_bread.jpg" },
+      { name: "Bun (Sweet/Milk)", price: "Rs. 12 / piece", category: "Bakery", image: "https://loremflickr.com/640/420/bun,bakery?lock=204" },
+      { name: "Veg Puffs", price: "Rs. 25 / piece", category: "Snacks", image: "https://loremflickr.com/640/420/puff,patty?lock=301" },
+      { name: "Egg Puffs", price: "Rs. 30 / piece", category: "Snacks", image: "https://loremflickr.com/640/420/egg,puff?lock=302" },
+      { name: "Samosa", price: "Rs. 20 / piece", category: "Snacks", image: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Samosa.jpg" },
+      { name: "Onion Pakoda", price: "Rs. 30 / plate", category: "Snacks", image: "https://loremflickr.com/640/420/pakoda,snack?lock=303" },
+      { name: "Medhu Vadai", price: "Rs. 12 / piece", category: "Snacks", image: "https://loremflickr.com/640/420/vada,snack?lock=304" },
+      { name: "Masala Bun", price: "Rs. 18 / piece", category: "Snacks", image: "https://loremflickr.com/640/420/masala,bun?lock=305" },
+      { name: "Cutlet", price: "Rs. 22 / piece", category: "Snacks", image: "https://loremflickr.com/640/420/cutlet,snack?lock=306" },
+      { name: "Mini Sandwich", price: "Rs. 35 / piece", category: "Snacks", image: "https://loremflickr.com/640/420/sandwich,snack?lock=307" },
+      { name: "Khara Biscuit", price: "Rs. 170 / box", category: "Snacks", image: "https://loremflickr.com/640/420/biscuit,salty?lock=308" }
+    ];
+
+    const menuGrid = document.getElementById("menu-grid");
+    const menuControls = document.getElementById("menu-controls");
+    const menuSearchInput = document.getElementById("menu-search-input");
+    const successModal = document.getElementById("success-modal");
+    const successBox = successModal ? successModal.querySelector(".success-box") : null;
+    const confettiWrap = null;
+    const popupCloseBtn = document.getElementById("popup-close-btn");
+    const successText = document.getElementById("success-text");
+    const gift = document.getElementById("gift");
+    const glow = document.getElementById("glow");
+    const title = document.getElementById("title");
+    const subtitle = document.getElementById("subtitle");
+    const openSound = document.getElementById("openSound");
+    const magicSound = document.getElementById("magicSound");
+    let activeCategory = "All";
+    let menuSearchQuery = "";
+    let menuVersion = localStorage.getItem(MENU_VERSION_KEY) || "";
+
+    function isCloudConfigured() {
+      return !!(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+    }
+
+    async function supabaseRequest(path, options = {}) {
+      if (!isCloudConfigured()) throw new Error("supabase-not-configured");
+      const baseUrl = String(SUPABASE_CONFIG.url || "").replace(/\/+$/, "");
+      const url = `${baseUrl}/rest/v1${path}`;
+      const headers = {
+        apikey: SUPABASE_CONFIG.anonKey,
+        Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      };
+      const response = await fetch(url, { ...options, headers });
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`supabase-${response.status}: ${text}`);
+      }
+      if (response.status === 204) return null;
+      return response.json();
+    }
+
+    function getStoredMenuItems() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultMenuItems;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const defaultsByName = Object.fromEntries(defaultMenuItems.map((item) => [item.name, item]));
+          return parsed.map((item) => ({
+            ...item,
+            image: item.name === "Milk Mysore Pak"
+              ? (item.image && !item.image.includes("Mysore_Pak_2023.jpg")
+                  ? item.image
+                  : defaultsByName[item.name]?.image || "")
+              : (item.image || defaultsByName[item.name]?.image || ""),
+            inStock: item.inStock !== false
+          }));
+        }
+      } catch (error) {
+        console.error("Failed to parse stored menu items", error);
+      }
+      return defaultMenuItems.map((item) => ({ ...item, inStock: item.inStock !== false }));
+    }
+
+    async function pullMenuFromCloud() {
+      if (!isCloudConfigured()) return;
+      try {
+        const data = await supabaseRequest("/menu_config?id=eq.1&select=items,updated_at");
+        const row = Array.isArray(data) && data[0] ? data[0] : null;
+        const items = row && Array.isArray(row.items) ? row.items : null;
+        if (items && items.length) {
+          const version = row && row.updated_at ? String(row.updated_at) : String(Date.now());
+          if (version === menuVersion) return;
+          menuVersion = version;
+          localStorage.setItem(MENU_VERSION_KEY, version);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          renderMenu(getStoredMenuItems());
+          updateMenuQtyIndicators();
+        }
+      } catch (error) {
+        console.error("Cloud menu fetch failed", error);
+      }
+    }
+
+    function withVersionedImage(src) {
+      const value = String(src || "").trim();
+      if (!value || !/^https?:\/\//i.test(value) || !menuVersion) return value;
+      try {
+        const u = new URL(value);
+        u.searchParams.set("v", menuVersion);
+        return u.toString();
+      } catch (error) {
+        return value;
+      }
+    }
+
+    async function saveOrderToCloud(orderData) {
+      if (!isCloudConfigured()) return orderData;
+      try {
+        await supabaseRequest("/bakery_orders?on_conflict=order_id", {
+          method: "POST",
+          headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify([{
+            order_id: orderData.orderId,
+            payload: orderData,
+            created_at: new Date().toISOString()
+          }])
+        });
+      } catch (error) {
+        console.error("Cloud order save failed", error);
+      }
+      return orderData;
+    }
+
+    function renderMenu(items) {
+      menuGrid.innerHTML = "";
+      const filteredItems = activeCategory === "All"
+        ? [...items].sort((a, b) => {
+            const priority = { Snacks: 0, Bakery: 1, Sweets: 2 };
+            return (priority[a.category] ?? 99) - (priority[b.category] ?? 99);
+          })
+        : items.filter((item) => item.category === activeCategory);
+      const searchedItems = menuSearchQuery
+        ? filteredItems.filter((item) =>
+            item.name.toLowerCase().includes(menuSearchQuery) ||
+            String(item.category || "").toLowerCase().includes(menuSearchQuery)
+          )
+        : filteredItems;
+
+      searchedItems.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "menu-card";
+        const imageSrc = withVersionedImage(item.image) || placeholderImageForCategory(item.category, item.name);
+        const imageTag = `<img class="menu-image" src="${imageSrc}" alt="${item.name}" />`;
+        const displayPrice = item.price || "Rs. 0";
+        const inStock = item.inStock !== false;
+        const kgSelect = isPerKgPrice(displayPrice)
+          ? `<select class="menu-unit-select" data-name="${item.name}" ${inStock ? "" : "disabled"}>
+              <option value="0.25">250g</option>
+              <option value="0.5">500g</option>
+              <option value="0.75">750g</option>
+              <option value="1" selected>1kg</option>
+            </select>`
+          : "";
+        const stockNote = inStock ? "" : `<div class="stock-note">${tr("out_of_stock")}</div>`;
+        card.innerHTML = `
+          ${imageTag}
+          <div class="tag">${item.category || tr("category_menu")}</div>
+          <h3>${item.name}</h3>
+          <p>${tr("menu_desc")}</p>
+          <div class="price">${displayPrice}</div>
+          ${kgSelect}
+          ${stockNote}
+          <div class="menu-qty-controls">
+            <button class="menu-qty-btn" type="button" data-action="dec-card" data-name="${item.name}" data-price="${displayPrice}" data-id="${index}" aria-label="Decrease ${item.name}" ${inStock ? "" : "disabled"}>-</button>
+            <span class="menu-qty" data-id="${index}">0</span>
+            <button class="menu-qty-btn" type="button" data-action="inc-card" data-name="${item.name}" data-price="${displayPrice}" data-id="${index}" aria-label="Increase ${item.name}" ${inStock ? "" : "disabled"}>+</button>
+          </div>
+        `;
+        menuGrid.appendChild(card);
+      });
+    }
+
+    menuControls.addEventListener("click", (event) => {
+      const button = event.target.closest(".tab-btn");
+      if (!button) return;
+      activeCategory = button.dataset.category || "All";
+      menuControls.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn === button);
+      });
+      renderMenu(getStoredMenuItems());
+      updateMenuQtyIndicators();
+    });
+
+    menuSearchInput.addEventListener("input", () => {
+      menuSearchQuery = menuSearchInput.value.trim().toLowerCase();
+      renderMenu(getStoredMenuItems());
+      updateMenuQtyIndicators();
+    });
+
+    renderMenu(getStoredMenuItems());
+    pullMenuFromCloud();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) pullMenuFromCloud();
+    });
+
+    const UPI_ID = "rohithk56@naviaxis";
+    const SHOP_NAME = "SRI RENUGAMBAL SWEETS AND BAKERY";
+    const orderForm = document.getElementById("order-form");
+    const continuePaymentBtn = document.getElementById("continue-payment");
+    const backDetailsBtn = document.getElementById("back-details");
+    const deliveryStep = document.getElementById("delivery-step");
+    const paymentStep = document.getElementById("payment-step");
+    const payUpiBtn = document.getElementById("pay-upi-btn");
+    const selectedItemsBox = document.getElementById("selected-items");
+    const subtotalValue = document.getElementById("subtotal-value");
+    const totalValue = document.getElementById("total-value");
+    const clearCartBtn = document.getElementById("clear-cart-btn");
+    const orderTotal = document.getElementById("order-total");
+    const deliveryModeInputs = document.querySelectorAll("input[name='delivery-mode']");
+    const deliveryCards = document.querySelectorAll(".delivery-card");
+    const getDeliveryMode = () => [...deliveryModeInputs].find((input) => input.checked)?.value || "YES";
+    const addressWrap = document.getElementById("address-wrap");
+    const addressField = document.getElementById("address");
+    const paymentMethodInputs = document.querySelectorAll("input[name='payment-method']");
+    const paymentCards = document.querySelectorAll(".pay-card");
+    const getPaymentMethod = () => [...paymentMethodInputs].find((input) => input.checked)?.value || "COD";
+    const upiBox = document.getElementById("upi-box");
+    const confirmBox = document.getElementById("confirm-box");
+    const confirmSummary = document.getElementById("confirm-summary");
+    const printBillBtn = document.getElementById("print-bill-btn");
+    const orderStatus = document.getElementById("order-status");
+    let selectedOrderItems = [];
+    let lastOrderData = null;
+    function tr(key, vars = {}) {
+      const map = {
+        out_of_stock: "Out of Stock",
+        category_menu: "Menu",
+        menu_desc: "Freshly prepared at our bakery and sweet shop.",
+        no_items: "No menu items added yet.",
+        added_to_cart: "{name} added to cart.",
+        cart_cleared: "Cart cleared.",
+        add_one_item: "Please add at least one menu item.",
+        proceed_payment: "Proceed with payment and confirm your order.",
+        edit_details: "You can edit customer details now.",
+        enter_amount: "Please enter order amount before payment.",
+        upi_opened: "UPI app opened. If payment fails due bank/UPI policy, choose Cash on Delivery.",
+        order_success: "Order placed successfully. Use Print Bill if needed."
+      };
+      let text = map[key] || key;
+      Object.keys(vars).forEach((name) => {
+        text = text.replace(`{${name}}`, String(vars[name]));
+      });
+      return text;
+    }
+
+    function placeholderImageForCategory(category, name) {
+      const colorMap = {
+        Sweets: "#f4b76f",
+        Bakery: "#d39b61",
+        Snacks: "#c47745"
+      };
+      const bg = colorMap[category] || "#d39b61";
+      const label = encodeURIComponent(name || "Item");
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='${bg}'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' font-family='Trebuchet MS' font-size='34' fill='#fff9ef'>${label}</text></svg>`;
+      return `data:image/svg+xml;utf8,${svg}`;
+    }
+
+    function extractAmount(priceText) {
+      const match = String(priceText || "").replace(/,/g, "").match(/(\d+(\.\d+)?)/);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function isPerKgPrice(priceText) {
+      return /\/\s*kg/i.test(String(priceText || ""));
+    }
+
+    function formatMoney(value) {
+      const n = Number(value || 0);
+      return Number.isInteger(n) ? String(n) : n.toFixed(2);
+    }
+
+    function getEntryUnitTotal(entry) {
+      if (entry.unitType === "kg") {
+        return entry.unitPrice * entry.weightFactor;
+      }
+      return entry.unitPrice;
+    }
+
+    function getSubtotal() {
+      return selectedOrderItems.reduce((sum, item) => sum + item.qty * getEntryUnitTotal(item), 0);
+    }
+
+    function updateOrderTotal() {
+      const subtotal = getSubtotal();
+      const total = subtotal;
+      subtotalValue.textContent = `Rs. ${subtotal}`;
+      totalValue.textContent = `Rs. ${total}`;
+      orderTotal.value = String(total);
+    }
+
+    function getItemQtyByName(name) {
+      return selectedOrderItems
+        .filter((item) => item.name === name)
+        .reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function updateMenuQtyIndicators() {
+      const qtyNodes = menuGrid.querySelectorAll(".menu-qty");
+      qtyNodes.forEach((node) => {
+        const parentCard = node.closest(".menu-card");
+        const title = parentCard ? parentCard.querySelector("h3") : null;
+        const itemName = title ? title.textContent.trim() : "";
+        node.textContent = String(getItemQtyByName(itemName));
+      });
+    }
+
+    function adjustItemQty(name, price, delta, options = {}) {
+      if (!name || !delta) return;
+      const kgItem = options.unitType === "kg" || isPerKgPrice(price);
+      const factor = Number(options.weightFactor || 1);
+      const labelMap = { 0.25: "250g", 0.5: "500g", 0.75: "750g", 1: "1kg" };
+      const label = options.weightLabel || labelMap[factor] || "1kg";
+      const existing = selectedOrderItems.find((item) => {
+        if (kgItem) return item.name === name && item.unitType === "kg" && item.weightFactor === factor;
+        return item.name === name && item.unitType !== "kg";
+      });
+
+      if (!existing && delta > 0) {
+        selectedOrderItems.push({
+          name,
+          qty: delta,
+          price,
+          unitPrice: extractAmount(price),
+          unitType: kgItem ? "kg" : "unit",
+          weightFactor: kgItem ? factor : 1,
+          weightLabel: kgItem ? label : ""
+        });
+      } else if (existing) {
+        existing.qty += delta;
+        if (existing.qty <= 0) {
+          selectedOrderItems = selectedOrderItems.filter((item) => item !== existing);
+        }
+      }
+      renderSelectedItems();
+      updateMenuQtyIndicators();
+    }
+
+    function renderSelectedItems() {
+      selectedItemsBox.innerHTML = "";
+      selectedOrderItems.forEach((item, index) => {
+        const chip = document.createElement("div");
+        chip.className = "item-chip";
+        const unitPriceText = item.unitType === "kg"
+          ? `Rs. ${formatMoney(getEntryUnitTotal(item))} / ${item.weightLabel}`
+          : item.price;
+        const weightSelect = item.unitType === "kg"
+          ? `<select class="unit-select" data-action="weight-change" data-index="${index}">
+              <option value="0.25" ${item.weightFactor === 0.25 ? "selected" : ""}>250g</option>
+              <option value="0.5" ${item.weightFactor === 0.5 ? "selected" : ""}>500g</option>
+              <option value="0.75" ${item.weightFactor === 0.75 ? "selected" : ""}>750g</option>
+              <option value="1" ${item.weightFactor === 1 ? "selected" : ""}>1kg</option>
+            </select>`
+          : "";
+        chip.innerHTML = `
+          <span class="chip-name">${item.name} (${unitPriceText})</span>
+          <div class="chip-actions">
+            <div class="chip-top-row">
+              ${weightSelect}
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" data-action="dec" data-index="${index}" aria-label="Decrease quantity">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" type="button" data-action="inc" data-index="${index}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button class="remove-chip" type="button" data-action="remove" data-index="${index}" aria-label="Remove item">Remove</button>
+          </div>
+        `;
+        selectedItemsBox.appendChild(chip);
+      });
+      if (!selectedOrderItems.length) {
+        selectedItemsBox.innerHTML = `<span style='font-size:0.9rem;opacity:0.85;'>${tr("no_items")}</span>`;
+      }
+      updateOrderTotal();
+    }
+
+    function toggleDeliveryModeUi() {
+      const isDelivery = getDeliveryMode() === "YES";
+      addressWrap.style.display = isDelivery ? "block" : "none";
+      addressField.required = isDelivery;
+      if (!isDelivery) addressField.value = "";
+      deliveryCards.forEach((card) => {
+        const input = card.querySelector("input[name='delivery-mode']");
+        card.classList.toggle("active", !!input && input.checked);
+      });
+      updateOrderTotal();
+    }
+
+    function buildUpiUri(amount) {
+      const params = new URLSearchParams({
+        pa: UPI_ID,
+        pn: SHOP_NAME,
+        cu: "INR"
+      });
+      if (amount) params.set("am", amount);
+      return `upi://pay?${params.toString()}`;
+    }
+
+    function printBill(orderData) {
+      if (!orderData) return;
+      const html = `
+        <html>
+          <head>
+            <title>Bill - ${orderData.orderId}</title>
+            <style>
+              body { font-family: Arial, sans-serif; padding: 20px; color: #222; }
+              h2 { margin: 0 0 10px; }
+              p { margin: 4px 0; }
+              pre { white-space: pre-wrap; border-top: 1px dashed #999; padding-top: 10px; }
+            </style>
+          </head>
+          <body>
+            <h2>${SHOP_NAME}</h2>
+            <p><strong>Order ID:</strong> ${orderData.orderId}</p>
+            <p><strong>Date:</strong> ${orderData.orderedAt}</p>
+            <p><strong>Customer:</strong> ${orderData.customerName}</p>
+            <p><strong>Mobile:</strong> ${orderData.mobile}</p>
+            <p><strong>Order Type:</strong> ${orderData.deliveryType}</p>
+            <p><strong>Payment:</strong> ${orderData.paymentStatus}</p>
+            <p><strong>Address:</strong> ${orderData.address}</p>
+            <pre><strong>Items:</strong>
+${orderData.itemsText}
+
+<strong>Total:</strong> Rs. ${orderData.total}</pre>
+          </body>
+        </html>
+      `;
+      const printWindow = window.open("", "_blank");
+      if (!printWindow) return;
+      printWindow.document.open();
+      printWindow.document.write(html);
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+    }
+
+    function togglePaymentUi() {
+      const isUpi = getPaymentMethod() === "UPI";
+      upiBox.style.display = isUpi ? "block" : "none";
+      paymentCards.forEach((card) => {
+        const input = card.querySelector("input[name='payment-method']");
+        card.classList.toggle("active", !!input && input.checked);
+      });
+    }
+
+    let popupTimer = null;
+    let stageTimer1 = null;
+    let stageTimer2 = null;
+
+    function clearPopupTimers() {
+      if (popupTimer) clearTimeout(popupTimer);
+      if (stageTimer1) clearTimeout(stageTimer1);
+      if (stageTimer2) clearTimeout(stageTimer2);
+      popupTimer = null;
+      stageTimer1 = null;
+      stageTimer2 = null;
+    }
+
+    function particles() {
+      if (!successBox) return;
+      const symbols = ["✨", "⭐", "💫"];
+      successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+      for (let i = 0; i < 35; i += 1) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        successBox.appendChild(p);
+        const x = Math.random() * 250 - 125;
+        const y = Math.random() * 250 - 125;
+        p.style.left = "50%";
+        p.style.top = "50%";
+        p.animate(
+          [
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+          ],
+          { duration: 1500, easing: "ease-out" }
+        );
+      }
+    }
+
+    let popupAudioCtx = null;
+
+    function getPopupAudioCtx() {
+      try {
+        if (!popupAudioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          popupAudioCtx = new AudioCtx();
+        }
+        if (popupAudioCtx.state === "suspended") {
+          popupAudioCtx.resume().catch(() => {});
+        }
+        return popupAudioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function playTone(freq, startDelay, duration, type, volume) {
+      const ctx = getPopupAudioCtx();
+      if (!ctx) return false;
+      const start = ctx.currentTime + startDelay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+      return true;
+    }
+
+    function playPopupSounds() {
+      const played =
+        playTone(220, 0, 0.18, "triangle", 0.08) &&
+        playTone(330, 0.11, 0.16, "triangle", 0.07);
+      if (!played && openSound) {
+        openSound.currentTime = 0;
+        openSound.volume = 0.45;
+        openSound.play().catch(() => {});
+      }
+    }
+
+    function burstConfetti() {
+      particles();
+      const played =
+        playTone(740, 0, 0.2, "sine", 0.055) &&
+        playTone(988, 0.08, 0.24, "sine", 0.05) &&
+        playTone(1175, 0.16, 0.26, "sine", 0.045);
+      if (!played && magicSound) {
+        magicSound.currentTime = 0;
+        magicSound.volume = 0.4;
+        magicSound.play().catch(() => {});
+      }
+    }
+
+    function closeSuccessModal() {
+      clearPopupTimers();
+      successModal.classList.remove("open");
+      if (gift) gift.classList.remove("open");
+      if (glow) glow.style.opacity = "0";
+      if (title) title.classList.remove("show");
+      if (subtitle) subtitle.classList.remove("show");
+      if (successBox) successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+    }
+
+    function showSuccessModal(orderId) {
+      if (successText) {
+        successText.innerHTML = `Have a nice day 😊<br><small style="font-size:0.78rem;opacity:0.8;">Order ID: ${orderId}</small>`;
+      }
+      clearPopupTimers();
+      if (gift) gift.classList.remove("open");
+      if (glow) glow.style.opacity = "0";
+      if (title) title.classList.remove("show");
+      if (subtitle) subtitle.classList.remove("show");
+      if (successBox) successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+      if (successBox) {
+        successBox.style.animation = "none";
+        void successBox.offsetWidth;
+        successBox.style.animation = "";
+      }
+
+      successModal.classList.add("open");
+      stageTimer1 = setTimeout(() => {
+        if (gift) gift.classList.add("open");
+        if (glow) glow.style.opacity = "1";
+        playPopupSounds();
+      }, 800);
+      stageTimer2 = setTimeout(() => {
+        if (title) title.classList.add("show");
+        if (subtitle) subtitle.classList.add("show");
+        burstConfetti();
+      }, 1500);
+      popupTimer = setTimeout(closeSuccessModal, 7000);
+    }
+
+    menuGrid.addEventListener("click", (event) => {
+      const btn = event.target.closest(".menu-qty-btn");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const name = btn.dataset.name;
+      const price = btn.dataset.price || "Rs. 0";
+      if (!name) return;
+      const card = btn.closest(".menu-card");
+      const unitSelect = card ? card.querySelector(".menu-unit-select") : null;
+      const selectedFactor = unitSelect ? Number(unitSelect.value || 1) : 1;
+      const labelMap = { 0.25: "250g", 0.5: "500g", 0.75: "750g", 1: "1kg" };
+      const options = isPerKgPrice(price)
+        ? { unitType: "kg", weightFactor: selectedFactor, weightLabel: labelMap[selectedFactor] || "1kg" }
+        : { unitType: "unit" };
+      if (action === "inc-card") {
+        adjustItemQty(name, price, 1, options);
+        orderStatus.textContent = tr("added_to_cart", { name });
+      }
+      if (action === "dec-card") {
+        adjustItemQty(name, price, -1, options);
+      }
+    });
+
+    selectedItemsBox.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      const index = Number(target.dataset.index);
+      const action = target.dataset.action;
+      if (!Number.isInteger(index) || !selectedOrderItems[index]) return;
+      const current = selectedOrderItems[index];
+      const qtyOptions = current.unitType === "kg"
+        ? { unitType: "kg", weightFactor: current.weightFactor, weightLabel: current.weightLabel }
+        : { unitType: "unit" };
+      if (action === "inc") adjustItemQty(current.name, current.price, 1, qtyOptions);
+      if (action === "dec") adjustItemQty(current.name, current.price, -1, qtyOptions);
+      if (action === "remove") {
+        selectedOrderItems.splice(index, 1);
+        renderSelectedItems();
+        updateMenuQtyIndicators();
+      }
+    });
+
+    clearCartBtn.addEventListener("click", () => {
+      if (!selectedOrderItems.length) return;
+      selectedOrderItems = [];
+      renderSelectedItems();
+      updateMenuQtyIndicators();
+      orderStatus.textContent = tr("cart_cleared");
+    });
+
+    selectedItemsBox.addEventListener("change", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLSelectElement)) return;
+      if (target.dataset.action !== "weight-change") return;
+      const index = Number(target.dataset.index);
+      if (!Number.isInteger(index) || !selectedOrderItems[index]) return;
+      const factor = Number(target.value || 1);
+      const labelMap = { 0.25: "250g", 0.5: "500g", 0.75: "750g", 1: "1kg" };
+      selectedOrderItems[index].weightFactor = factor;
+      selectedOrderItems[index].weightLabel = labelMap[factor] || "1kg";
+      renderSelectedItems();
+    });
+
+    continuePaymentBtn.addEventListener("click", () => {
+      if (!orderForm.reportValidity()) return;
+      if (!selectedOrderItems.length) {
+        orderStatus.textContent = tr("add_one_item");
+        return;
+      }
+      deliveryStep.classList.add("hidden");
+      paymentStep.classList.remove("hidden");
+      orderStatus.textContent = tr("proceed_payment");
+    });
+
+    backDetailsBtn.addEventListener("click", () => {
+      paymentStep.classList.add("hidden");
+      deliveryStep.classList.remove("hidden");
+      orderStatus.textContent = tr("edit_details");
+    });
+
+    payUpiBtn.addEventListener("click", () => {
+      const amount = orderTotal.value.trim();
+      if (!amount) {
+        orderStatus.textContent = tr("enter_amount");
+        return;
+      }
+      window.location.href = buildUpiUri(amount);
+      orderStatus.textContent = tr("upi_opened");
+    });
+
+    paymentMethodInputs.forEach((input) => {
+      input.addEventListener("change", togglePaymentUi);
+    });
+    deliveryModeInputs.forEach((input) => {
+      input.addEventListener("change", toggleDeliveryModeUi);
+    });
+    renderSelectedItems();
+    togglePaymentUi();
+    toggleDeliveryModeUi();
+    updateMenuQtyIndicators();
+
+    successModal.addEventListener("click", (event) => {
+      if (event.target === successModal) closeSuccessModal();
+    });
+    if (popupCloseBtn) popupCloseBtn.addEventListener("click", closeSuccessModal);
+    /*
+            </div>
+            <button class="remove-chip" type="button" data-action="remove" data-index="${index}" aria-label="Remove item">Remove</button>
+          </div>
+        `;
+        selectedItemsBox.appendChild(chip);
+      });
+      if (!selectedOrderItems.length) {
+        selectedItemsBox.innerHTML = "<span style='font-size:0.9rem;opacity:0.85;'>No menu items added yet.</span>";
+      }
+      updateOrderTotal();
+    }
+
+    function toggleDeliveryModeUi() {
+      const isDelivery = getDeliveryMode() === "YES";
+      addressWrap.style.display = isDelivery ? "block" : "none";
+      addressField.required = isDelivery;
+      if (!isDelivery) addressField.value = "";
+      deliveryCards.forEach((card) => {
+        const input = card.querySelector("input[name='delivery-mode']");
+        card.classList.toggle("active", !!input && input.checked);
+      });
+      updateOrderTotal();
+    }
+
+    function buildUpiUri(amount) {
+      const params = new URLSearchParams({
+        pa: UPI_ID,
+        pn: SHOP_NAME,
+        cu: "INR"
+      });
+      if (amount) params.set("am", amount);
+      return `upi://pay?${params.toString()}`;
+    }
+
+    function printBill(orderData) {
+      if (!orderData) return;
+      const html = `
+        <html>
+          <head>
+            <title>Bill - ${orderData.orderId}</title>
+            <style>
+              body { font-family: Arial, sans-serif; padding: 20px; color: #222; }
+              h2 { margin: 0 0 10px; }
+              p { margin: 4px 0; }
+              pre { white-space: pre-wrap; border-top: 1px dashed #999; padding-top: 10px; }
+            </style>
+          </head>
+          <body>
+            <h2>${SHOP_NAME}</h2>
+            <p><strong>Order ID:</strong> ${orderData.orderId}</p>
+            <p><strong>Date:</strong> ${orderData.orderedAt}</p>
+            <p><strong>Customer:</strong> ${orderData.customerName}</p>
+            <p><strong>Mobile:</strong> ${orderData.mobile}</p>
+            <p><strong>Order Type:</strong> ${orderData.deliveryType}</p>
+            <p><strong>Payment:</strong> ${orderData.paymentStatus}</p>
+            <p><strong>Address:</strong> ${orderData.address}</p>
+            <pre><strong>Items:</strong>
+${orderData.itemsText}
+
+<strong>Total:</strong> Rs. ${orderData.total}</pre>
+          </body>
+        </html>
+      `;
+      const printWindow = window.open("", "_blank");
+      if (!printWindow) return;
+      printWindow.document.open();
+      printWindow.document.write(html);
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+    }
+
+    function togglePaymentUi() {
+      const isUpi = getPaymentMethod() === "UPI";
+      upiBox.style.display = isUpi ? "block" : "none";
+      paymentCards.forEach((card) => {
+        const input = card.querySelector("input[name='payment-method']");
+        card.classList.toggle("active", !!input && input.checked);
+      });
+    }
+
+    let popupTimer = null;
+
+    function particles() {
+      if (!successBox) return;
+      const symbols = ["✨", "⭐", "💫"];
+      successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+
+      for (let i = 0; i < 35; i += 1) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        successBox.appendChild(p);
+
+        const x = Math.random() * 250 - 125;
+        const y = Math.random() * 250 - 125;
+        p.style.left = "50%";
+        p.style.top = "50%";
+
+        p.animate(
+          [
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+          ],
+          {
+            duration: 1500,
+            easing: "ease-out"
+          }
+        );
+      }
+    }
+
+    function burstConfetti() {
+      if (!confettiWrap) return;
+      confettiWrap.innerHTML = "";
+      const colors = ["#ffd54f", "#ff82ad", "#6bb7ff", "#82e0c7", "#c7a1ff"];
+      for (let i = 0; i < 28; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        const angle = (Math.PI * 2 * i) / 28;
+        const distance = 90 + Math.random() * 120;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 20;
+        piece.style.setProperty("--dx", `${dx}px`);
+        piece.style.setProperty("--dy", `${dy}px`);
+        piece.style.setProperty("--rot", `${Math.round(Math.random() * 580 - 290)}deg`);
+        piece.style.background = colors[i % colors.length];
+        confettiWrap.appendChild(piece);
+      }
+    }
+
+    function closeSuccessModal() {
+      if (popupTimer) {
+        clearTimeout(popupTimer);
+        popupTimer = null;
+      }
+      successModal.classList.remove("open");
+      if (gift) gift.classList.remove("open");
+      if (glow) glow.style.opacity = "0";
+      if (title) title.classList.remove("show");
+      if (subtitle) subtitle.classList.remove("show");
+      if (successBox) successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+    }
+
+    function showSuccessModal(orderId) {
+      successText.innerHTML = `Have a nice day 😊<br><small style="font-size:0.78rem;opacity:0.8;">Order ID: ${orderId}</small>`;
+      if (gift) gift.classList.remove("open");
+      if (glow) glow.style.opacity = "0";
+      if (title) title.classList.remove("show");
+      if (subtitle) subtitle.classList.remove("show");
+      if (successBox) successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+      successModal.classList.add("open");
+      if (successBox) {
+        successBox.style.animation = "none";
+        void successBox.offsetWidth;
+        successBox.style.animation = "";
+      }
+      setTimeout(() => {
+        if (gift) gift.classList.add("open");
+        if (glow) glow.style.opacity = "1";
+        if (openSound) {
+          openSound.currentTime = 0;
+          openSound.play().catch(() => {});
+        }
+      }, 800);
+      setTimeout(() => {
+        if (title) title.classList.add("show");
+        if (subtitle) subtitle.classList.add("show");
+        if (magicSound) {
+          magicSound.currentTime = 0;
+          magicSound.play().catch(() => {});
+        }
+        particles();
+      }, 1500);
+      popupTimer = setTimeout(closeSuccessModal, 7000);
+      return;
+      successText.innerHTML = `Have a nice day 😊<br><small style="font-size:0.78rem;opacity:0.8;">Order ID: ${orderId}</small>`;
+      if (successBox) {
+        successBox.classList.remove("play");
+        // Restart CSS timeline cleanly
+        void successBox.offsetWidth;
+      }
+      successModal.classList.add("open");
+      if (successBox) successBox.classList.add("play");
+      burstConfetti();
+      playPopupSounds();
+      popupTimer = setTimeout(closeSuccessModal, 4200);
+    }
+
+    menuGrid.addEventListener("click", (event) => {
+      const btn = event.target.closest(".menu-qty-btn");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const name = btn.dataset.name;
+      const price = btn.dataset.price || "Rs. 0";
+      if (!name) return;
+      const card = btn.closest(".menu-card");
+      const unitSelect = card ? card.querySelector(".menu-unit-select") : null;
+      const selectedFactor = unitSelect ? Number(unitSelect.value || 1) : 1;
+      const labelMap = { 0.25: "250g", 0.5: "500g", 0.75: "750g", 1: "1kg" };
+      const options = isPerKgPrice(price)
+        ? { unitType: "kg", weightFactor: selectedFactor, weightLabel: labelMap[selectedFactor] || "1kg" }
+        : { unitType: "unit" };
+      if (action === "inc-card") {
+        adjustItemQty(name, price, 1, options);
+        orderStatus.textContent = `${name} added to cart.`;
+      }
+      if (action === "dec-card") {
+        adjustItemQty(name, price, -1, options);
+      }
+    });
+
+    selectedItemsBox.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      const index = Number(target.dataset.index);
+      const action = target.dataset.action;
+      if (!Number.isInteger(index) || !selectedOrderItems[index]) return;
+      const current = selectedOrderItems[index];
+      const qtyOptions = current.unitType === "kg"
+        ? { unitType: "kg", weightFactor: current.weightFactor, weightLabel: current.weightLabel }
+        : { unitType: "unit" };
+      if (action === "inc") adjustItemQty(current.name, current.price, 1, qtyOptions);
+      if (action === "dec") adjustItemQty(current.name, current.price, -1, qtyOptions);
+      if (action === "remove") {
+        selectedOrderItems.splice(index, 1);
+        renderSelectedItems();
+        updateMenuQtyIndicators();
+      }
+    });
+
+    clearCartBtn.addEventListener("click", () => {
+      if (!selectedOrderItems.length) return;
+      selectedOrderItems = [];
+      renderSelectedItems();
+      updateMenuQtyIndicators();
+      orderStatus.textContent = "Cart cleared.";
+    });
+
+    selectedItemsBox.addEventListener("change", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLSelectElement)) return;
+      if (target.dataset.action !== "weight-change") return;
+      const index = Number(target.dataset.index);
+      if (!Number.isInteger(index) || !selectedOrderItems[index]) return;
+      const factor = Number(target.value || 1);
+      const labelMap = { 0.25: "250g", 0.5: "500g", 0.75: "750g", 1: "1kg" };
+      selectedOrderItems[index].weightFactor = factor;
+      selectedOrderItems[index].weightLabel = labelMap[factor] || "1kg";
+      renderSelectedItems();
+    });
+
+    continuePaymentBtn.addEventListener("click", () => {
+      if (!orderForm.reportValidity()) return;
+      if (!selectedOrderItems.length) {
+        orderStatus.textContent = "Please add at least one menu item.";
+        return;
+      }
+      deliveryStep.classList.add("hidden");
+      paymentStep.classList.remove("hidden");
+      orderStatus.textContent = "Proceed with payment and confirm your order.";
+    });
+
+    backDetailsBtn.addEventListener("click", () => {
+      paymentStep.classList.add("hidden");
+      deliveryStep.classList.remove("hidden");
+      orderStatus.textContent = "You can edit customer details now.";
+    });
+
+    payUpiBtn.addEventListener("click", () => {
+      const amount = orderTotal.value.trim();
+      if (!amount) {
+        orderStatus.textContent = "Please enter order amount before payment.";
+        return;
+      }
+      window.location.href = buildUpiUri(amount);
+      orderStatus.textContent = "UPI app opened. If payment fails due bank/UPI policy, choose Cash on Delivery.";
+    });
+
+    paymentMethodInputs.forEach((input) => {
+      input.addEventListener("change", togglePaymentUi);
+    });
+    deliveryModeInputs.forEach((input) => {
+      input.addEventListener("change", toggleDeliveryModeUi);
+    });
+    renderSelectedItems();
+    togglePaymentUi();
+    toggleDeliveryModeUi();
+    updateMenuQtyIndicators();
+
+    successModal.addEventListener("click", (event) => {
+      if (event.target === successModal) closeSuccessModal();
+    });
+    if (popupCloseBtn) popupCloseBtn.addEventListener("click", closeSuccessModal);
+
+    printBillBtn.addEventListener("click", () => {
+      printBill(lastOrderData);
+    });
+
+    // Popup logic override (matches user-provided gift popup sequence)
+    let popupTimer2 = null;
+    let popupStage1 = null;
+    let popupStage2 = null;
+
+    function playPopupSounds() {
+      if (openSound) {
+        openSound.currentTime = 0;
+        openSound.play().catch(() => {
+          try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = "triangle";
+            o.frequency.value = 260;
+            g.gain.setValueAtTime(0.08, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.2);
+            o.connect(g).connect(ctx.destination);
+            o.start();
+            o.stop(ctx.currentTime + 0.2);
+          } catch (_) {}
+        });
+      }
+    }
+
+    function burstConfetti() {
+      particles();
+      if (magicSound) {
+        magicSound.currentTime = 0;
+        magicSound.play().catch(() => {
+          try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(740, ctx.currentTime);
+            o.frequency.exponentialRampToValueAtTime(1120, ctx.currentTime + 0.22);
+            g.gain.setValueAtTime(0.06, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+            o.connect(g).connect(ctx.destination);
+            o.start();
+            o.stop(ctx.currentTime + 0.25);
+          } catch (_) {}
+        });
+      }
+    }
+
+    function clearPopupTimers2() {
+      if (popupTimer2) clearTimeout(popupTimer2);
+      if (popupStage1) clearTimeout(popupStage1);
+      if (popupStage2) clearTimeout(popupStage2);
+      popupTimer2 = null;
+      popupStage1 = null;
+      popupStage2 = null;
+    }
+
+    function closeSuccessModal() {
+      clearPopupTimers2();
+      successModal.classList.remove("open");
+      if (gift) gift.classList.remove("open");
+      if (glow) glow.style.opacity = "0";
+      if (title) title.classList.remove("show");
+      if (subtitle) subtitle.classList.remove("show");
+      if (successBox) successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+    }
+
+    function showSuccessModal(orderId) {
+      clearPopupTimers2();
+      if (successText) {
+        successText.innerHTML = `Have a nice day 😊<br><small style="font-size:0.78rem;opacity:0.8;">Order ID: ${orderId}</small>`;
+      }
+      if (gift) gift.classList.remove("open");
+      if (glow) glow.style.opacity = "0";
+      if (title) title.classList.remove("show");
+      if (subtitle) subtitle.classList.remove("show");
+      if (successBox) successBox.querySelectorAll(".particle").forEach((node) => node.remove());
+      if (successBox) {
+        successBox.style.animation = "none";
+        void successBox.offsetWidth;
+        successBox.style.animation = "";
+      }
+
+      successModal.classList.add("open");
+
+      popupStage1 = setTimeout(() => {
+        if (gift) gift.classList.add("open");
+        if (glow) glow.style.opacity = "1";
+        playPopupSounds();
+      }, 800);
+
+      popupStage2 = setTimeout(() => {
+        if (title) title.classList.add("show");
+        if (subtitle) subtitle.classList.add("show");
+        burstConfetti();
+      }, 1500);
+
+      popupTimer2 = setTimeout(closeSuccessModal, 7000);
+    }
+    */
+
+    printBillBtn.addEventListener("click", () => {
+      printBill(lastOrderData);
+    });
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const customerName = document.getElementById("customer-name").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const email = document.getElementById("email").value.trim() || "Not provided";
+      const deliveryType = getDeliveryMode() === "YES" ? "Home Delivery" : "Self Pickup";
+      const address = getDeliveryMode() === "YES"
+        ? document.getElementById("address").value.trim()
+        : "Pickup at shop";
+      const payment = getPaymentMethod();
+      const total = orderTotal.value.trim();
+      const orderId = `SRSB-${Date.now().toString().slice(-6)}`;
+      const orderedAt = new Date().toLocaleString("en-IN");
+      const itemsText = selectedOrderItems
+        .map((entry) => {
+          if (entry.unitType === "kg") {
+            const splitPrice = `Rs. ${formatMoney(getEntryUnitTotal(entry))} / ${entry.weightLabel}`;
+            return `- ${entry.name} x ${entry.qty} (${splitPrice})`;
+          }
+          return `- ${entry.name} x ${entry.qty} (${entry.price})`;
+        })
+        .join("\n");
+
+      const statusText = payment === "UPI" ? "UPI Payment Selected" : "Cash on Delivery";
+      const whatsAppMessage =
+        `Order Placed - ${SHOP_NAME}\n` +
+        `Order ID: ${orderId}\n` +
+        `Ordered At: ${orderedAt}\n` +
+        `Customer: ${customerName}\n` +
+        `Mobile: ${mobile}\n` +
+        `Email: ${email}\n` +
+        `Order Type: ${deliveryType}\n` +
+        `Order Items:\n${itemsText}\n` +
+        `Amount: Rs. ${total}\n` +
+        `Payment: ${statusText}\n` +
+        `Address: ${address}`;
+
+      const savedOrdersRaw = localStorage.getItem(ORDER_STORAGE_KEY);
+      let savedOrders = [];
+      try {
+        const parsed = savedOrdersRaw ? JSON.parse(savedOrdersRaw) : [];
+        savedOrders = Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        savedOrders = [];
+      }
+      savedOrders.push({
+        orderId,
+        orderedAt,
+        customerName,
+        mobile,
+        email,
+        deliveryType,
+        paymentStatus: statusText,
+        total,
+        address,
+        itemsText
+      });
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(savedOrders));
+      saveOrderToCloud({
+        orderId,
+        orderedAt,
+        customerName,
+        mobile,
+        email,
+        deliveryType,
+        paymentStatus: statusText,
+        total,
+        address,
+        itemsText
+      });
+
+      lastOrderData = {
+        orderId,
+        orderedAt,
+        customerName,
+        mobile,
+        deliveryType,
+        paymentStatus: statusText,
+        total,
+        address,
+        itemsText
+      };
+
+      confirmSummary.textContent = whatsAppMessage;
+      confirmBox.style.display = "block";
+      orderStatus.textContent = tr("order_success");
+      showSuccessModal(orderId);
+      orderForm.reset();
+      selectedOrderItems = [];
+      renderSelectedItems();
+      updateMenuQtyIndicators();
+      paymentStep.classList.add("hidden");
+      deliveryStep.classList.remove("hidden");
+      if (deliveryModeInputs[0]) deliveryModeInputs[0].checked = true;
+      togglePaymentUi();
+      toggleDeliveryModeUi();
+    });
+  </script>
+</body>
+</html>

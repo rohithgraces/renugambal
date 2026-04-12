@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Admin | SRI RENUGAMBAL SWEETS AND BAKERY</title>
+  <style>
+    :root {
+      --cream: #fff4e6;
+      --vanilla: #ffe8c9;
+      --terracotta: #b85c38;
+      --cocoa: #5c3b2e;
+      --text: #3d2a20;
+      --line: #e8bc8c;
+      --ok: #2f7d45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, #ffd7a7 0, transparent 35%),
+        radial-gradient(circle at bottom left, #ffc68a 0, transparent 30%),
+        linear-gradient(160deg, var(--cream), var(--vanilla));
+      padding: 28px 6%;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fffaf2;
+      border: 1px solid #f2d7b4;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(107, 67, 43, 0.1);
+      padding: 24px;
+    }
+
+    h1 {
+      color: var(--terracotta);
+      margin-bottom: 10px;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 0.8fr 0.8fr 1.1fr auto;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .row.header {
+      font-weight: 800;
+      margin-top: 12px;
+      color: var(--cocoa);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #d7aa7b;
+      font: inherit;
+      background: #fff;
+    }
+
+    .thumb-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .thumb {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e3b788;
+      background: #fff0dd;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-main {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn-muted {
+      background: #f4ddc5;
+      color: var(--cocoa);
+    }
+
+    .btn-danger {
+      background: #8f4030;
+      color: #fff;
+    }
+
+    .top-actions,
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .panel {
+      background: #fff6ea;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #message {
+      font-weight: 700;
+      color: var(--ok);
+      min-height: 24px;
+      margin-top: 6px;
+    }
+
+    #login-error {
+      font-weight: 700;
+      color: #9b2d2d;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--cocoa);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .orders-wrap {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat-card {
+      border: 1px solid #e3b989;
+      border-radius: 10px;
+      background: #fff9f0;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: #7b4e3c;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.28rem;
+      color: #5c3b2e;
+      font-weight: 900;
+    }
+
+    .top-list {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #4f3327;
+      white-space: pre-wrap;
+      line-height: 1.4;
+    }
+
+    .order-card {
+      border: 1px solid #e3b989;
+      border-radius: 10px;
+      background: #fff9f0;
+      padding: 10px 12px;
+    }
+
+    .order-title {
+      font-weight: 800;
+      color: var(--cocoa);
+      margin-bottom: 4px;
+    }
+
+    .order-line {
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    .order-items {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #dfb486;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+    }
+
+
+    @media (max-width: 760px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Menu Admin Panel</h1>
+    <p>Login to edit menu items directly from browser.</p>
+
+    <section id="login-panel" class="panel">
+      <label for="admin-password"><strong>Admin Password</strong></label>
+      <input id="admin-password" type="password" placeholder="Enter password" style="margin-top: 8px;" />
+      <div class="top-actions">
+        <button class="btn-main" id="login-btn" type="button">Login</button>
+      </div>
+      <div id="login-error"></div>
+    </section>
+
+    <section id="editor-panel" class="panel hidden">
+      <div class="row header">
+        <div>Item Name</div>
+        <div>Price</div>
+        <div>Category</div>
+        <div>Stock</div>
+        <div>Image</div>
+        <div>Action</div>
+      </div>
+
+      <div id="rows-wrap"></div>
+
+      <div class="bottom-actions">
+        <button class="btn-muted" id="add-row-btn" type="button">Add New Item</button>
+        <button class="btn-main" id="save-btn" type="button">Save Menu</button>
+        <button class="btn-muted" id="reset-btn" type="button">Reset to Default</button>
+      </div>
+      <div id="message"></div>
+    </section>
+
+    <section id="orders-panel" class="panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;color:#5c3b2e;">Order Received</h2>
+        <div class="top-actions" style="margin:0;">
+          <button class="btn-muted" id="refresh-orders-btn" type="button">Refresh Orders</button>
+          <button class="btn-danger" id="clear-orders-btn" type="button">Clear Orders</button>
+        </div>
+      </div>
+      <div class="analytics-grid" id="analytics-grid">
+        <div class="stat-card">
+          <div class="stat-label">Today Orders</div>
+          <div class="stat-value" id="today-orders">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today Revenue</div>
+          <div class="stat-value" id="today-revenue">Rs. 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Top Items</div>
+          <div class="top-list" id="top-items">No sales yet</div>
+        </div>
+      </div>
+      <div id="orders-wrap" class="orders-wrap"></div>
+    </section>
+
+    <a class="back-link" href="index.html">Back to Website</a>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const STORAGE_KEY = "bakery_menu_items_v1";
+    const ORDER_STORAGE_KEY = "bakery_orders_v1";
+    const ADMIN_PASSWORD = "Rohith";
+    const SUPABASE_CONFIG = window.__SUPABASE_CONFIG__ || {};
+    const defaultImageByName = {
+      "Milk Mysore Pak": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Milk_Mysore_Pak.JPG",
+      "Jangiri": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Jalebi_%286005013287%29.jpg",
+      "Laddu": "https://loremflickr.com/640/420/laddu,sweet?lock=102",
+      "Badusha": "https://loremflickr.com/640/420/indian,dessert?lock=103",
+      "Kaju Katli": "https://loremflickr.com/640/420/cashew,sweet?lock=104",
+      "Rasgulla": "https://loremflickr.com/640/420/rasgulla,sweet?lock=105",
+      "Gulab Jamun": "https://upload.wikimedia.org/wikipedia/commons/5/56/Gulab_Jamun.jpg",
+      "Badam Halwa": "https://loremflickr.com/640/420/halwa,sweet?lock=106",
+      "Carrot Halwa": "https://loremflickr.com/640/420/carrot,halwa?lock=107",
+      "Butter Cookies": "https://loremflickr.com/640/420/cookies,bakery?lock=201",
+      "Nankhatai": "https://loremflickr.com/640/420/biscuit,bakery?lock=202",
+      "Fresh Cream Cake": "https://loremflickr.com/640/420/cream,cake?lock=203",
+      "Black Forest Cake": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Black_Forest_cake_%287357219196%29.jpg",
+      "White Bread": "https://upload.wikimedia.org/wikipedia/commons/1/1f/White_bread.jpg",
+      "Bun (Sweet/Milk)": "https://loremflickr.com/640/420/bun,bakery?lock=204",
+      "Veg Puffs": "https://loremflickr.com/640/420/puff,patty?lock=301",
+      "Egg Puffs": "https://loremflickr.com/640/420/egg,puff?lock=302",
+      "Samosa": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Samosa.jpg",
+      "Onion Pakoda": "https://loremflickr.com/640/420/pakoda,snack?lock=303",
+      "Medhu Vadai": "https://loremflickr.com/640/420/vada,snack?lock=304",
+      "Masala Bun": "https://loremflickr.com/640/420/masala,bun?lock=305",
+      "Cutlet": "https://loremflickr.com/640/420/cutlet,snack?lock=306",
+      "Mini Sandwich": "https://loremflickr.com/640/420/sandwich,snack?lock=307",
+      "Khara Biscuit": "https://loremflickr.com/640/420/biscuit,salty?lock=308"
+    };
+    const defaultMenuItems = [
+      { name: "Milk Mysore Pak", price: "Rs. 320 / kg", category: "Sweets", image: defaultImageByName["Milk Mysore Pak"], inStock: true },
+      { name: "Jangiri", price: "Rs. 280 / kg", category: "Sweets", image: "" },
+      { name: "Laddu", price: "Rs. 260 / kg", category: "Sweets", image: "" },
+      { name: "Badusha", price: "Rs. 300 / kg", category: "Sweets", image: "" },
+      { name: "Kaju Katli", price: "Rs. 900 / kg", category: "Sweets", image: "" },
+      { name: "Rasgulla", price: "Rs. 260 / kg", category: "Sweets", image: "" },
+      { name: "Gulab Jamun", price: "Rs. 240 / kg", category: "Sweets", image: "" },
+      { name: "Badam Halwa", price: "Rs. 360 / kg", category: "Sweets", image: "" },
+      { name: "Carrot Halwa", price: "Rs. 300 / kg", category: "Sweets", image: "" },
+      { name: "Butter Cookies", price: "Rs. 160 / box", category: "Bakery", image: "" },
+      { name: "Nankhatai", price: "Rs. 180 / box", category: "Bakery", image: "" },
+      { name: "Fresh Cream Cake", price: "From Rs. 550", category: "Bakery", image: "" },
+      { name: "Black Forest Cake", price: "From Rs. 650", category: "Bakery", image: "" },
+      { name: "White Bread", price: "Rs. 45 / loaf", category: "Bakery", image: "" },
+      { name: "Bun (Sweet/Milk)", price: "Rs. 12 / piece", category: "Bakery", image: "" },
+      { name: "Veg Puffs", price: "Rs. 25 / piece", category: "Snacks", image: "" },
+      { name: "Egg Puffs", price: "Rs. 30 / piece", category: "Snacks", image: "" },
+      { name: "Samosa", price: "Rs. 20 / piece", category: "Snacks", image: "" },
+      { name: "Onion Pakoda", price: "Rs. 30 / plate", category: "Snacks", image: "" },
+      { name: "Medhu Vadai", price: "Rs. 12 / piece", category: "Snacks", image: "" },
+      { name: "Masala Bun", price: "Rs. 18 / piece", category: "Snacks", image: "" },
+      { name: "Cutlet", price: "Rs. 22 / piece", category: "Snacks", image: "" },
+      { name: "Mini Sandwich", price: "Rs. 35 / piece", category: "Snacks", image: "" },
+      { name: "Khara Biscuit", price: "Rs. 170 / box", category: "Snacks", image: "" }
+    ].map((item) => ({
+      ...item,
+      image: item.image || defaultImageByName[item.name] || "",
+      inStock: item.inStock !== false
+    }));
+
+    const loginPanel = document.getElementById("login-panel");
+    const editorPanel = document.getElementById("editor-panel");
+    const passwordInput = document.getElementById("admin-password");
+    const loginBtn = document.getElementById("login-btn");
+    const loginError = document.getElementById("login-error");
+    const rowsWrap = document.getElementById("rows-wrap");
+    const message = document.getElementById("message");
+    const ordersPanel = document.getElementById("orders-panel");
+    const ordersWrap = document.getElementById("orders-wrap");
+    const todayOrdersEl = document.getElementById("today-orders");
+    const todayRevenueEl = document.getElementById("today-revenue");
+    const topItemsEl = document.getElementById("top-items");
+    let cloudDb = null;
+
+    function isCloudConfigured() {
+      return !!(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
+    }
+
+    function initCloudDb() {
+      cloudDb = isCloudConfigured() ? {} : null;
+      return cloudDb;
+    }
+
+    async function supabaseRequest(path, options = {}) {
+      if (!isCloudConfigured()) throw new Error("supabase-not-configured");
+      const baseUrl = String(SUPABASE_CONFIG.url || "").replace(/\/+$/, "");
+      const url = `${baseUrl}/rest/v1${path}`;
+      const headers = {
+        apikey: SUPABASE_CONFIG.anonKey,
+        Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      };
+      const response = await fetch(url, { ...options, headers });
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`supabase-${response.status}: ${text}`);
+      }
+      if (response.status === 204) return null;
+      return response.json();
+    }
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxWidth = 360;
+            const maxHeight = 240;
+            let width = img.width || maxWidth;
+            let height = img.height || maxHeight;
+            const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+            width = Math.max(1, Math.round(width * ratio));
+            height = Math.max(1, Math.round(height * ratio));
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              reject(new Error("Canvas context not available"));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.68));
+          };
+          img.onerror = () => reject(new Error("Invalid image"));
+          img.src = String(reader.result || "");
+        };
+        reader.onerror = () => reject(new Error("Image read failed"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function isValidAdminPassword(input) {
+      return String(input || "").trim() === ADMIN_PASSWORD;
+    }
+
+
+    function normalizeMenuItems(rawItems) {
+      if (!Array.isArray(rawItems) || !rawItems.length) return [...defaultMenuItems];
+      const normalized = rawItems.map((item, idx) => {
+        const fallback = defaultMenuItems[idx] || {};
+        const safeName = String(item?.name || fallback.name || "").trim();
+        const safePrice = String(item?.price || fallback.price || "").trim();
+        const safeCategory = ["Sweets", "Bakery", "Snacks"].includes(item?.category) ? item.category : "Sweets";
+        return {
+          name: safeName || "Menu Item",
+          price: safePrice || "Rs. 0",
+          category: safeCategory,
+          image: String(item?.image || defaultImageByName[safeName] || ""),
+          inStock: item?.inStock !== false
+        };
+      });
+      return normalized.length ? normalized : [...defaultMenuItems];
+    }
+
+    function getMenu() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [...defaultMenuItems];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          return normalizeMenuItems(parsed);
+        }
+        return [...defaultMenuItems];
+      } catch (error) {
+        return [...defaultMenuItems];
+      }
+    }
+
+    async function pullMenuFromCloud() {
+      if (!isCloudConfigured()) return;
+      try {
+        const rows = await supabaseRequest("/menu_config?id=eq.1&select=items");
+        const data = Array.isArray(rows) && rows[0] ? rows[0] : null;
+        if (data && Array.isArray(data.items) && data.items.length) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizeMenuItems(data.items)));
+        }
+      } catch (error) {
+        console.error("Cloud menu fetch failed", error);
+        const code = String(error && error.code ? error.code : "unknown");
+        message.textContent = `Cloud menu read error (${code}). Check Supabase table/policy.`;
+        message.style.color = "#9b2d2d";
+      }
+    }
+
+    async function pushMenuToCloud(items) {
+      if (!isCloudConfigured()) return;
+      try {
+        await supabaseRequest("/menu_config?on_conflict=id", {
+          method: "POST",
+          headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify([{
+            id: 1,
+            items,
+            updated_at: new Date().toISOString()
+          }])
+        });
+      } catch (error) {
+        console.error("Cloud menu save failed", error);
+        const code = String(error && error.code ? error.code : "unknown");
+        message.textContent = `Cloud save failed (${code}). Check Supabase table/policy.`;
+        message.style.color = "#9b2d2d";
+      }
+    }
+
+    async function pullOrdersFromCloud() {
+      if (!isCloudConfigured()) return;
+      try {
+        const rows = await supabaseRequest("/bakery_orders?select=payload,created_at&order=created_at.desc&limit=500");
+        const orders = Array.isArray(rows) ? rows.map((row) => row.payload).filter(Boolean) : [];
+        localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
+      } catch (error) {
+        console.error("Cloud order fetch failed", error);
+        const code = String(error && error.code ? error.code : "unknown");
+        message.textContent = `Cloud order read error (${code}).`;
+        message.style.color = "#9b2d2d";
+      }
+    }
+
+    function createRow(item = { name: "", price: "", category: "Sweets", image: "", inStock: true }) {
+      const row = document.createElement("div");
+      row.className = "row menu-row";
+      const safeName = String(item.name || "");
+      const safePrice = String(item.price || "");
+      const safeCategory = ["Sweets", "Bakery", "Snacks"].includes(item.category) ? item.category : "Sweets";
+      row.dataset.image = String(item.image || defaultImageByName[safeName] || "");
+      row.innerHTML = `
+        <input class="item-name" type="text" placeholder="Item name" />
+        <input class="item-price" type="text" placeholder="Price" />
+        <select class="item-category">
+          <option value="Sweets">Sweets</option>
+          <option value="Bakery">Bakery</option>
+          <option value="Snacks">Snacks</option>
+        </select>
+        <select class="item-stock">
+          <option value="IN">In Stock</option>
+          <option value="OUT">Out of Stock</option>
+        </select>
+        <div class="thumb-wrap">
+          <img class="thumb" src="" alt="Item image preview" />
+          <input class="item-image-url" type="text" placeholder="Paste image URL (https://...)" />
+          <input class="item-image-input" type="file" accept="image/*" />
+          <button class="btn-muted remove-image-btn" type="button">Remove</button>
+        </div>
+        <button class="btn-danger delete-btn" type="button">Delete</button>
+      `;
+      row.querySelector(".item-name").value = safeName;
+      row.querySelector(".item-price").value = safePrice;
+      row.querySelector(".item-category").value = safeCategory;
+      row.querySelector(".item-stock").value = item.inStock === false ? "OUT" : "IN";
+      row.querySelector(".delete-btn").addEventListener("click", () => {
+        row.remove();
+      });
+      const imageInput = row.querySelector(".item-image-input");
+      const preview = row.querySelector(".thumb");
+      const imageUrlInput = row.querySelector(".item-image-url");
+      const removeImageBtn = row.querySelector(".remove-image-btn");
+      preview.src = row.dataset.image;
+      imageUrlInput.value = row.dataset.image;
+
+      imageUrlInput.addEventListener("input", () => {
+        const value = imageUrlInput.value.trim();
+        row.dataset.image = value;
+        preview.src = value || defaultImageByName[row.querySelector(".item-name").value.trim()] || "";
+      });
+
+      imageInput.addEventListener("change", async () => {
+        const file = imageInput.files && imageInput.files[0];
+        if (!file) return;
+        try {
+          message.textContent = "Processing image...";
+          message.style.color = "#5c3b2e";
+          const imageData = await compressImageToDataUrl(file);
+          row.dataset.image = imageData;
+          imageUrlInput.value = imageData;
+          preview.src = row.dataset.image;
+          message.textContent = "Image ready. Click Save Menu.";
+          message.style.color = "#2f7d45";
+        } catch (error) {
+          message.textContent = "Image processing failed. Try another image.";
+          message.style.color = "#9b2d2d";
+        }
+      });
+
+      removeImageBtn.addEventListener("click", () => {
+        row.dataset.image = defaultImageByName[row.querySelector(".item-name").value.trim()] || "";
+        preview.src = row.dataset.image;
+        imageUrlInput.value = row.dataset.image;
+        imageInput.value = "";
+      });
+      rowsWrap.appendChild(row);
+    }
+
+    function loadEditor() {
+      rowsWrap.innerHTML = "";
+      const menuItems = getMenu();
+      menuItems.forEach((item) => createRow(item));
+      if (!rowsWrap.children.length) {
+        defaultMenuItems.forEach((item) => createRow(item));
+      }
+    }
+
+    function collectRows() {
+      const rows = [...rowsWrap.querySelectorAll(".menu-row")];
+      return rows
+        .map((row) => {
+          const name = row.querySelector(".item-name").value.trim();
+          const price = row.querySelector(".item-price").value.trim();
+          const category = row.querySelector(".item-category").value;
+          const inStock = row.querySelector(".item-stock").value !== "OUT";
+          const image = row.dataset.image || "";
+          return { name, price, category, image, inStock };
+        })
+        .filter((item) => item.name && item.price);
+    }
+
+    function getOrders() {
+      const raw = localStorage.getItem(ORDER_STORAGE_KEY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function renderOrders() {
+      const orders = getOrders().slice().reverse();
+      ordersWrap.innerHTML = "";
+      if (!orders.length) {
+        ordersWrap.innerHTML = "<div class='order-card'>No orders received yet.</div>";
+        return;
+      }
+      orders.forEach((order) => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+        card.innerHTML = `
+          <div class="order-title">${order.orderId || "Order"} - ${order.orderedAt || ""}</div>
+          <div class="order-line"><strong>Name:</strong> ${order.customerName || ""}</div>
+          <div class="order-line"><strong>Mobile:</strong> ${order.mobile || ""}</div>
+          <div class="order-line"><strong>Type:</strong> ${order.deliveryType || ""}</div>
+          <div class="order-line"><strong>Payment:</strong> ${order.paymentStatus || ""}</div>
+          <div class="order-line"><strong>Total:</strong> Rs. ${order.total || "0"}</div>
+          <div class="order-line"><strong>Address:</strong> ${order.address || ""}</div>
+          <div class="order-items"><strong>Items:</strong>\n${order.itemsText || ""}</div>
+        `;
+        ordersWrap.appendChild(card);
+      });
+    }
+
+    function renderAnalytics() {
+      const orders = getOrders();
+      const now = new Date();
+      const isToday = (dateStr) => {
+        const d = new Date(dateStr);
+        return !Number.isNaN(d.getTime()) &&
+          d.getDate() === now.getDate() &&
+          d.getMonth() === now.getMonth() &&
+          d.getFullYear() === now.getFullYear();
+      };
+
+      const todayOrders = orders.filter((order) => isToday(order.orderedAt));
+      const todayRevenue = todayOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+      todayOrdersEl.textContent = String(todayOrders.length);
+      todayRevenueEl.textContent = `Rs. ${todayRevenue}`;
+
+      const itemCounter = {};
+      orders.forEach((order) => {
+        const lines = String(order.itemsText || "").split("\n");
+        lines.forEach((line) => {
+          const match = line.match(/-\s*(.*?)\s*x\s*(\d+)/i);
+          if (!match) return;
+          const itemName = match[1].trim();
+          const qty = Number(match[2] || 0);
+          itemCounter[itemName] = (itemCounter[itemName] || 0) + qty;
+        });
+      });
+
+      const ranked = Object.entries(itemCounter)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+      topItemsEl.textContent = ranked.length
+        ? ranked.map(([name, qty], idx) => `${idx + 1}. ${name} (${qty})`).join("\n")
+        : "No sales yet";
+    }
+
+    initCloudDb();
+
+    loginBtn.addEventListener("click", async () => {
+      if (!isValidAdminPassword(passwordInput.value)) {
+        loginError.textContent = "It is a wrong password.";
+        return;
+      }
+      loginError.textContent = "";
+      message.textContent = "";
+      loginPanel.classList.add("hidden");
+      editorPanel.classList.remove("hidden");
+      ordersPanel.classList.remove("hidden");
+
+      // Render immediately from local cache so admin rows always appear.
+      loadEditor();
+      renderOrders();
+      renderAnalytics();
+
+      // Then refresh from cloud in background (non-blocking).
+      try {
+        await Promise.race([
+          Promise.all([pullMenuFromCloud(), pullOrdersFromCloud()]),
+          new Promise((resolve) => setTimeout(resolve, 2500))
+        ]);
+      } catch (error) {
+        console.error("Cloud sync on login failed", error);
+      }
+      loadEditor();
+      renderOrders();
+      renderAnalytics();
+
+      if (cloudDb) {
+        message.textContent = "Cloud sync enabled (menu + images + orders) on free tier.";
+        message.style.color = "#2f7d45";
+      } else {
+        message.textContent = "Cloud config missing. Changes stay local to this device.";
+        message.style.color = "#8f4030";
+      }
+    });
+
+    passwordInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        loginBtn.click();
+      }
+    });
+
+    document.getElementById("add-row-btn").addEventListener("click", () => {
+      createRow();
+    });
+
+
+    document.getElementById("save-btn").addEventListener("click", async () => {
+      const data = collectRows();
+      if (!data.length) {
+        message.textContent = "Add at least one valid menu item before saving.";
+        message.style.color = "#9b2d2d";
+        return;
+      }
+      if (JSON.stringify(data).length > 850000) {
+        message.textContent = "Images are too large. Use smaller images and try again.";
+        message.style.color = "#9b2d2d";
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      await pushMenuToCloud(data);
+      message.textContent = "Menu saved successfully. Refresh homepage to see updates.";
+      message.style.color = "#2f7d45";
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", async () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultMenuItems));
+      await pushMenuToCloud(defaultMenuItems);
+      loadEditor();
+      message.textContent = "Menu reset to default successfully.";
+      message.style.color = "#2f7d45";
+    });
+
+    document.getElementById("refresh-orders-btn").addEventListener("click", async () => {
+      await pullOrdersFromCloud();
+      renderOrders();
+      renderAnalytics();
+    });
+
+    document.getElementById("clear-orders-btn").addEventListener("click", async () => {
+      localStorage.removeItem(ORDER_STORAGE_KEY);
+      if (isCloudConfigured()) {
+        try {
+          await supabaseRequest("/bakery_orders?order_id=not.is.null", {
+            method: "DELETE",
+            headers: { Prefer: "return=minimal" }
+          });
+        } catch (error) {
+          console.error("Cloud order clear failed", error);
+        }
+      }
+      renderOrders();
+      renderAnalytics();
+    });
+  </script>
+</body>
+</html>
